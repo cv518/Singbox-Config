@@ -190,6 +190,10 @@
         "action": "reject"
       },
       {
+        "rule_set": "GeoSite-ADS",
+        "action": "reject"
+      },
+      {
         "rule_set": "GeoSite-Google",
         "action": "route",
         "outbound": "🚀节点选择"
@@ -221,6 +225,12 @@
       }
     ],
     "rule_set": [
+      {
+        "type": "remote",
+        "tag": "GeoSite-ADS",
+        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/category-ads-all.srs",
+        "update_interval": "48h0m0s"
+      },
       {
         "type": "remote",
         "tag": "GeoSite-Google",
