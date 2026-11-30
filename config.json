@@ -41,29 +41,20 @@
         "detour": "🚀节点选择",
         "server": "1.1.1.1",
         "server_port": 53
+      },
+      {
+        "type": "local",
+        "tag": "System"
       }
     ],
     "rules": [
       {
-        "clash_mode": "direct",
+        "rule_set": "private",
         "action": "route",
-        "server": "Local-DNS"
+        "server": "System"
       },
       {
-        "clash_mode": "global",
-        "action": "route",
-        "server": "Remote-DNS"
-      },
-      {
-        "rule_set": "GeoSite-Google",
-        "action": "route",
-        "server": "Remote-DNS"
-      },
-      {
-        "rule_set": [
-          "GeoSite-CN",
-          "GeoSite-Private"
-        ],
+        "rule_set": "cn",
         "action": "route",
         "server": "Local-DNS"
       },
@@ -171,16 +162,6 @@
         "action": "hijack-dns"
       },
       {
-        "clash_mode": "direct",
-        "action": "route",
-        "outbound": "直连"
-      },
-      {
-        "clash_mode": "global",
-        "action": "route",
-        "outbound": "🚀节点选择"
-      },
-      {
         "network": "icmp",
         "action": "route",
         "outbound": "直连"
@@ -190,36 +171,20 @@
         "action": "reject"
       },
       {
-        "rule_set": "GeoSite-ADS",
+        "rule_set": "adrules",
         "action": "reject"
       },
       {
-        "rule_set": "GeoSite-Google",
-        "action": "route",
-        "outbound": "🚀节点选择"
-      },
-      {
-        "rule_set": "GeoSite-Private",
-        "action": "route",
-        "outbound": "直连"
-      },
-      {
-        "rule_set": "GeoSite-CN",
+        "rule_set": [
+          "private",
+          "cn-cidr",
+          "cn"
+       ],
         "action": "route",
         "outbound": "直连"
       },
       {
-        "rule_set": "GeoIP-Private",
-        "action": "route",
-        "outbound": "直连"
-      },
-      {
-        "rule_set": "GeoIP-CN",
-        "action": "route",
-        "outbound": "直连"
-      },
-      {
-        "rule_set": "GeoLocation-!CN",
+        "rule_set": "proxy",
         "action": "route",
         "outbound": "🚀节点选择"
       }
@@ -227,44 +192,32 @@
     "rule_set": [
       {
         "type": "remote",
-        "tag": "GeoSite-ADS",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/category-ads-all.srs",
+        "tag": "adrules",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/adrules.srs",
         "update_interval": "48h0m0s"
       },
       {
         "type": "remote",
-        "tag": "GeoSite-Google",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/google.srs",
+        "tag": "private",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/private.srs",
         "update_interval": "48h0m0s"
       },
       {
         "type": "remote",
-        "tag": "GeoIP-Private",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/private.srs",
+        "tag": "cn-cidr",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/cncidr.srs",
         "update_interval": "48h0m0s"
       },
       {
         "type": "remote",
-        "tag": "GeoSite-Private",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/private.srs",
+        "tag": "cn",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/cn.srs",
         "update_interval": "48h0m0s"
       },
       {
         "type": "remote",
-        "tag": "GeoIP-CN",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/cn.srs",
-        "update_interval": "48h0m0s"
-      },
-      {
-        "type": "remote",
-        "tag": "GeoSite-CN",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/cn.srs",
-        "update_interval": "48h0m0s"
-      },
-      {
-        "type": "remote",
-        "tag": "GeoLocation-!CN",
-        "url": "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/geolocation-!cn.srs",
+        "tag": "proxy",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/proxy.srs",
         "update_interval": "48h0m0s"
       }
     ],
