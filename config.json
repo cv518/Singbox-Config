@@ -167,34 +167,13 @@
         "outbound": "直连"
       },
       {
-        "rule_set": "adrules",
-        "action": "reject"
-      },
-      //******
-      //国内QUIC流量走直连，其他QUIC流量拦截
-      {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "protocol": "quic"
-          },
-          {
-            "rule_set": [
-              "private",
-              "cn-cidr",
-              "cn"
-            ]
-          }
-        ],
-        "action": "route",
-        "outbound": "直连"
-      },
-      {
         "protocol": "quic",
         "action": "reject"
       },
-      //******
+      {
+        "rule_set": "adrules",
+        "action": "reject"
+      },
       {
         "rule_set": [
           "private",
