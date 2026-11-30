@@ -167,10 +167,6 @@
         "outbound": "直连"
       },
       {
-        "protocol": "quic",
-        "action": "reject"
-      },
-      {
         "rule_set": "adrules",
         "action": "reject"
       },
@@ -182,6 +178,10 @@
        ],
         "action": "route",
         "outbound": "直连"
+      },
+      {
+        "protocol": "quic",
+        "action": "reject"
       },
       {
         "rule_set": "proxy",
