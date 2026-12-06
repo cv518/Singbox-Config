@@ -171,6 +171,11 @@
         "action": "reject"
       },
       {
+        "rule_set": "google",
+        "action": "route",
+        "outbound": "🚀节点选择"
+      }
+      {
         "rule_set": [
           "private",
           "cn-cidr",
@@ -182,11 +187,6 @@
       {
         "protocol": "quic",
         "action": "reject"
-      },
-      {
-        "rule_set": "google",
-        "action": "route",
-        "outbound": "🚀节点选择"
       }
     ],
     "rule_set": [
