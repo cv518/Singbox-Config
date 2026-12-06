@@ -174,7 +174,7 @@
         "rule_set": "google",
         "action": "route",
         "outbound": "🚀节点选择"
-      }
+      },
       {
         "rule_set": [
           "private",
