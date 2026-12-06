@@ -184,7 +184,7 @@
         "action": "reject"
       },
       {
-        "rule_set": "proxy",
+        "rule_set": "google",
         "action": "route",
         "outbound": "🚀节点选择"
       }
@@ -216,8 +216,8 @@
       },
       {
         "type": "remote",
-        "tag": "proxy",
-        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/proxy.srs",
+        "tag": "google",
+        "url": "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/google.srs",
         "update_interval": "48h0m0s"
       }
     ],
